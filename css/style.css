@@ -1,0 +1,119 @@
+:root{--green:#80dc9c;--navy:#143f7c;--blue:#1a5cff;--gray:#ddd;--page:#a9a9a9;--ok:#0a6b2d;--ng:#b00020}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Noto Sans JP","Yu Gothic UI","Meiryo","Hiragino Sans",sans-serif;font-size:16px;color:#000;background:var(--gray)}
+#app{height:100dvh;display:flex;flex-direction:column}
+button,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #ff9d00;outline-offset:2px}
+.btn{min-width:110px;padding:3px 14px;font-size:14px;line-height:1.6;color:#fff;background:var(--navy);border:1px solid #6f8fb8;border-radius:2px}
+.btn:hover{background:#0d2f60}
+.btn.lt{color:#000;background:#e0e0e0;border-color:#999}.btn.lt:hover{background:#cfcfcf}
+.btn.lt[aria-pressed=true]{background:#b9dcec;border-color:#4a8aa8}
+.btn.bl{background:var(--blue)}.btn.gr{background:#1a9c2b}
+.btn.sm{min-width:0;padding:1px 9px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:default}
+header.bar{background:var(--green);padding:10px;display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:center;flex:none}
+header.bar h1{font-size:22px;margin:0;line-height:1.35}
+header.bar .pg{text-align:center;font-size:15px}
+header.bar .tm{text-align:right;font-size:15px;font-variant-numeric:tabular-nums}
+header.bar .tm.low{color:var(--ng);font-weight:700}
+header.bar .bs{display:flex;gap:10px;justify-content:flex-end}
+footer.bar{background:var(--green);padding:8px 10px;display:flex;gap:8px;flex:none;flex-wrap:wrap}
+footer.bar .sp{flex:1}
+.body{flex:1;min-height:0;padding:10px;display:flex;position:relative}
+.sheet{background:#fff;flex:1;overflow:auto;padding:14px 18px;line-height:1.7}
+/* 試験画面 */
+.left{flex:1;min-width:0;display:flex;flex-direction:column;background:#fff}
+.tools{display:flex;gap:6px;align-items:center;justify-content:center;padding:5px;flex-wrap:wrap;font-size:13px}
+.tools input{width:110px;accent-color:var(--navy)}
+.tools .z{width:44px;text-align:right}
+.tools .pen{width:26px;height:24px;padding:0;background:var(--navy);border:2px solid var(--navy);display:grid;place-items:center;color:#fff}
+.tools .pen[aria-pressed=true]{border-color:#ffe100}
+.tools .pen i{width:12px;height:12px;border-radius:50%;display:block}
+.view{flex:1;overflow:auto;background:var(--page);padding:18px}
+.paper{background:#fff;width:1000px;min-height:520px;margin:0 auto;padding:26px 34px 34px;position:relative;font-family:"Noto Serif JP","Yu Mincho","Hiragino Mincho ProN","MS PMincho",serif;font-size:15.5px;line-height:1.85}
+.paper .ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.paper.draw{touch-action:none;cursor:crosshair}
+.paper.draw .ink{pointer-events:all}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two>*,.paper{min-width:0}
+.qt{margin:0 0 12px;text-align:justify}
+.qno{font-family:"Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;font-weight:700;margin-right:.7em}
+.blank{display:inline-block;border:1px solid #000;padding:0 14px;line-height:1.35;margin:0 3px}
+.sub{margin-bottom:24px}.sub>.qt{padding-left:1.8em;text-indent:-1.8em}.sub>.qt>*{text-indent:0}
+.figbox{text-align:center;margin:10px 0;overflow-x:auto}
+.fig{max-width:100%;height:auto;font:14px "Noto Serif JP","Yu Mincho",serif}
+.fig path,.fig rect,.fig circle{fill:none;stroke:#000;stroke-width:1.3}
+.fig .f{fill:#fff}.fig .s{fill:#000}.fig text{fill:#000;stroke:none}
+.ch{list-style:none;margin:0;padding:0 0 0 1em}
+.ch li{display:flex;gap:.7em;margin:5px 0}
+.ch.row{display:flex;flex-wrap:wrap;gap:4px 26px}.ch.row li{margin:0}
+.ch li>b{font-weight:400;flex:none}
+.tb{border-collapse:collapse;margin:4px 0 0 1em}
+.tb th{font-weight:400;border-bottom:1px solid #000}
+.tb th,.tb td{padding:4px 14px;text-align:center;line-height:1.5}
+.tb tr:nth-child(n+2) td{border-top:1px solid #ddd}
+math{font-size:1.06em}
+.split{width:10px;flex:none;cursor:col-resize;background:var(--gray);touch-action:none}
+.right{width:200px;flex:none;background:#fff;overflow:auto;padding:16px 14px}
+.right h2{font-size:15px;margin:0 0 10px;display:flex;gap:10px;align-items:center}
+.right h2 input{width:15px;height:15px;margin:0}
+.right .g{margin:0 0 20px}
+.right .ab{margin:0 0 4px 16px}
+.right label{display:flex;gap:10px;align-items:center;padding:3px 0 3px 16px;cursor:pointer;font-size:15px}
+.right input[type=radio]{width:16px;height:16px;margin:0;accent-color:var(--navy)}
+.right label.c{background:#d9f2df;font-weight:700}.right label.x{background:#fbdfe2}
+.mk{font-weight:700}.ok{color:var(--ok)}.ng{color:var(--ng)}
+/* 解答状況 */
+.stat{position:absolute;inset:10px;background:#fff;border:2px solid #000;display:flex;z-index:3}
+.stat .ls{flex:1;overflow:auto}
+.stat .rw{padding:7px 8px;border-bottom:1px solid #ddd;display:flex;gap:8px}
+.cell{min-width:54px;height:36px;border:1px solid #777;border-radius:2px;background:#fff;position:relative;font-size:14px}
+.cell.done{background:#b7dd9b}.cell.now{background:#ffff3c}
+.cell.chk{border:2px solid #d00}.cell.chk::after{content:"✓";color:#d00;position:absolute;right:2px;top:-4px;font-size:14px}
+.stat .lg{width:140px;background:var(--gray);padding:12px;font-size:13px}
+.stat .lg .cell{display:block;height:24px;min-width:0;width:40px;margin-top:8px}
+/* 電卓 */
+.calc{position:fixed;z-index:9;left:20px;bottom:70px;width:200px;background:#000;box-shadow:0 3px 14px #0008;user-select:none}
+.calc .hd{background:#fff;padding:3px 6px;font-size:13px;cursor:move;touch-action:none}
+.calc output{display:block;background:#fff;margin:14px 0 6px;text-align:right;font:26px/1.4 Consolas,monospace;padding:0 6px;height:38px;overflow:hidden}
+.calc .k{display:grid;grid-template-columns:repeat(4,1fr);gap:1px}
+.calc button{background:var(--navy);color:#fff;border:0;height:38px;font-size:18px}
+.calc button:hover{background:#2a5ba3}.calc .rt{grid-column:4}
+dialog{border:1px solid #777;padding:0;width:min(720px,94vw);max-height:86vh}
+dialog::backdrop{background:#0006}
+dialog h2{background:var(--green);margin:0;padding:8px 14px;font-size:17px}
+dialog .in{padding:14px 18px;line-height:1.75}
+dialog .ft{padding:10px 14px;display:flex;gap:10px;justify-content:flex-end;background:#eee}
+/* トップ・結果 */
+.sheet h2{font-size:18px;margin:26px 0 8px;border-bottom:2px solid var(--navy);padding-bottom:3px}
+.sheet h2:first-child{margin-top:0}
+.sheet p{margin:6px 0}
+.scroll{overflow-x:auto}
+.gt{border-collapse:collapse;width:100%;font-size:15px}
+.gt th,.gt td{border:1px solid #aaa;padding:6px 10px;text-align:center;white-space:nowrap}
+.gt th{background:#e6f6eb}
+.gt td.l{text-align:left;white-space:normal}
+.gt small{display:block;font-size:12px;line-height:1.5;min-height:1.5em}
+.form{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end}
+.form label{font-size:14px;display:grid;gap:3px}
+.form select{padding:4px 6px;min-width:150px;border:1px solid #777;background:#fff}
+.score{font-size:30px}.score b{font-size:58px;color:#a81313;font-weight:500;margin:0 8px;font-variant-numeric:tabular-nums}
+.warn{border:2px solid var(--ng);padding:8px 12px;margin:10px 0}
+.resume{border:2px solid var(--navy);padding:10px 14px;margin:0 0 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.exp{margin-top:26px;border-top:2px solid var(--navy);padding-top:12px;font-family:"Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;font-size:15px}
+.exp h3{font-size:15px;margin:0 0 4px}.exp div{margin-bottom:16px}
+.fine{font-size:13px;color:#333}
+@media (max-width:820px){
+ #app{height:auto;min-height:100dvh}
+ header.bar{position:sticky;top:0;z-index:4;padding:6px 8px}header.bar h1{font-size:15px}header.bar .pg{text-align:left}
+ header.bar .bs{gap:4px}.btn{min-width:0;padding:4px 10px}
+ .body{padding:6px;flex-direction:column}.sheet{padding:12px;overflow:visible}
+ .split,.tools .zm{display:none}.view{padding:6px;overflow:visible}
+ .paper{width:100%;min-height:0;padding:14px}.two{grid-template-columns:minmax(0,1fr);gap:8px}
+ .tb{margin-left:0;display:block;overflow-x:auto}.tb th,.tb td{padding:4px 7px}
+ .right{width:auto!important;margin-top:6px}.right .o{display:flex;flex-wrap:wrap}
+ .qt{overflow-x:auto}.gt{font-size:13px}.gt th,.gt td{padding:5px 3px}.gt .btn{padding:6px;font-size:13px}.gt .m{display:block}
+ footer.bar{position:sticky;bottom:0;z-index:4;gap:5px;padding:6px}footer.bar .btn{padding:5px 6px;font-size:13px}footer.bar [data-c=chk]{display:none}.stat{position:fixed;inset:70px 6px 60px}.stat .lg{width:96px}
+}
